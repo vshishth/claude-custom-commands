@@ -1,6 +1,6 @@
 # Custom Claude Commands
 
-Reusable command prompts for Claude Code, organized by developer lifecycle stage. **57 commands** across **10 categories**. Commands read the project's memory index (`~/.claude/projects/<repo>/memory/MEMORY.md`) at start and hand off to `/learn` at the end.
+Reusable command prompts for Claude Code, organized by developer lifecycle stage. **60 commands** across **10 categories**. Commands read the project's memory index (`~/.claude/projects/<repo>/memory/MEMORY.md`) at start and hand off to `/learn` at the end.
 
 ## Developer Lifecycle
 
@@ -63,8 +63,9 @@ Onboard → Understand → Design → Generate → Build → Ship → Operate �
 | `/commit` | Conventional commit messages from staged changes |
 | `/pr` | Commit, push, open a draft PR titled with the branch's Jira key, report CI status |
 | `/sync` | Merge latest main/develop and resolve conflicts |
-| `/pr-fix` | Resolve open PR review comments |
-| `/review` | Comprehensive code review with severity ratings |
+| `/pr-fix` | Triage open PR review threads; on approval apply fixes, push, reply, and resolve |
+| `/review` | Code review of a PR, path, or pasted code with numbered, severity-rated findings |
+| `/post-review` | Publish the review findings in context as one GitHub review of short inline comments |
 | `/deploy` | Deployment strategy with rollback capabilities |
 | `/docker` | Production-ready multi-stage Dockerfiles |
 | `/hotfix` | Emergency hotfix: branch from release, cherry-pick, fast-track PR |
@@ -88,6 +89,8 @@ Onboard → Understand → Design → Generate → Build → Ship → Operate �
 | `/release` | Structured release notes from git history |
 | `/compliance` | License compliance, SBOM validation, policy enforcement |
 | `/test-scope` | Analyze Jira tickets + PRs to generate test scope and QA checklist |
+| `/jira-prompt` | Review a Jira ticket's description and prompt for completeness |
+| `/setup` | Senior-engineer review of the `~/.claude` setup with prioritized improvements |
 
 ### Manage — "Control your environments"
 | Command | Description |
@@ -129,6 +132,12 @@ Commands chain naturally across lifecycle stages:
 ```
 # New developer onboarding
 onboard:project → onboard:codebase → onboard:setup
+
+# PR review (as reviewer)
+ship:review <PR> → ship:post-review
+
+# PR feedback (as author)
+ship:pr-fix <PR> → approve items → applied, pushed, replied, resolved
 
 # Feature implementation
 design:spec → generate:endpoint → build:test → ship:pr
